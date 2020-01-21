@@ -7,11 +7,13 @@
 Summary: An utility for setting or changing passwords using PAM
 Name: passwd
 Version: 0.80
-Release: 2%{?dist}
+Release: 3%{?dist}
 License: BSD or GPL+
 Group: System Environment/Base
 URL: https://pagure.io/passwd
 Source: https://releases.pagure.org/passwd/passwd-%{version}.autotoolized.tar.bz2
+Patch0: passwd-0.80-manpage.patch
+Patch1: passwd-0.80-S-output.patch
 Buildroot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 Requires: pam >= 1.0.90, /etc/pam.d/system-auth
 %if %{WITH_SELINUX}
@@ -34,6 +36,8 @@ Modules) library.
 
 %prep
 %setup -q -n %{name}-%{version}
+%patch0 -p1 -b .manpage
+%patch1 -p1 -b .S-output
 
 %build
 %configure \
@@ -73,6 +77,11 @@ done
 %{_mandir}/man1/passwd.1*
 
 %changelog
+* Fri Dec 13 2019 Jiri Kucera <jkucera@redhat.com> - 0.80-3
+- fix inconsistencies in manpage
+- fix incorrect -S output
+  Resolves: #1612906, #1740168
+
 * Thu Apr 12 2018 Jiri Kucera <jkucera@redhat.com> - 0.80-2
 - Removed autotools dependencies
 
