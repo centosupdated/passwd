@@ -7,7 +7,7 @@
 Summary: An utility for setting or changing passwords using PAM
 Name: passwd
 Version: 0.79
-Release: 5%{?dist}
+Release: 6%{?dist}
 License: BSD or GPL+
 Group: System Environment/Base
 URL: https://pagure.io/%{name}
@@ -19,6 +19,9 @@ Patch1: passwd-0.79-no-length-limit-stdin-passwords.patch
 Patch2: passwd-0.79-auditing.patch
 # Backport 02d4478 (rhbz#1145256)
 Patch3: passwd-0.79-document-S-option.patch
+# Fix incorrect -S output when password field in /etc/passwd is empty but the
+# password information in /etc/shadow is present (rhbz#1686436)
+Patch4: passwd-0.79-incorrect-S-report.patch
 Buildroot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 Requires: pam >= 1.0.90, /etc/pam.d/system-auth
 %if %{WITH_SELINUX}
@@ -44,6 +47,7 @@ Modules) library.
 %patch1 -p1 -b .length-limit
 %patch2 -p1 -b .auditing
 %patch3 -p1 -b .doc-S-opt
+%patch4 -p1 -b .S-report
 
 %build
 %configure \
@@ -86,6 +90,11 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/man1/passwd.1*
 
 %changelog
+* Mon Aug 12 2019 Jiri Kucera <jkucera@redhat.com> - 0.79-6
+- Fix incorrect -S output when password field in /etc/passwd is empty but the
+  password information in /etc/shadow is set
+  Resolves: #1686436
+
 * Fri Mar 22 2019 Jiri Kucera <jkucera@redhat.com> - 0.79-5
 - Backport ca46cac (allow passwords longer than 79 characters)
   Backport Steve Grubb's patches
