@@ -7,7 +7,7 @@
 Summary: An utility for setting or changing passwords using PAM
 Name: passwd
 Version: 0.80
-Release: 3%{?dist}
+Release: 4%{?dist}
 License: BSD or GPL+
 Group: System Environment/Base
 URL: https://pagure.io/passwd
@@ -77,6 +77,10 @@ done
 %{_mandir}/man1/passwd.1*
 
 %changelog
+* Mon Feb 07 2022 Jiri Kucera <jkucera@redhat.com> - 0.80-4
+- Rebuild due to migrated tests
+  Related: #1841499
+
 * Fri Dec 13 2019 Jiri Kucera <jkucera@redhat.com> - 0.80-3
 - fix inconsistencies in manpage
 - fix incorrect -S output
